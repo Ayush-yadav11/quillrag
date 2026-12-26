@@ -18,6 +18,29 @@ no model download on first query.
 
 ---
 
+## What it replaces
+
+A local RAG stack usually means a vector database, `sentence-transformers` and
+the Python environment around it, a separate keyword/BM25 service, and an
+embedding server like Ollama, all wired together and all running before your
+assistant can search anything. quillrag is one ~105 MB binary that does the
+whole job: embed, store, index keywords, fuse the two rankings, and serve MCP
+over stdio.
+
+## Run it
+
+Three commands, nothing else installed:
+
+```sh
+cargo install --git https://github.com/Ayush-yadav11/quillrag
+quillrag index ~/notes
+quillrag search "how does backpropagation work"
+```
+
+Prebuilt binaries for Linux, macOS and Windows are on the
+[latest release](https://github.com/Ayush-yadav11/quillrag/releases/latest) if
+you would rather not build.
+
 ## Why quillrag
 
 | | |
@@ -28,10 +51,10 @@ no model download on first query.
 | **Private by construction** | no network code path after installation |
 | **One file, three OSes** | ~105 MB (the model lives inside), CI-built for linux/macOS/Windows |
 
-## Quick start
+## Quick start with a prebuilt binary
 
 ```sh
-# 1. grab a prebuilt binary (or cargo install --path .)
+# 1. fetch the latest release binary
 gh release download --repo Ayush-yadav11/quillrag -p '*linux*'
 tar xzf quillrag-x86_64-linux.tar.gz && chmod +x quillrag
 
